@@ -1,0 +1,9 @@
+services:
+  deployPageHtml:
+    image: nginx
+    container_name: html
+    ports:
+      - 8080:80
+    volumes:
+      - /home/ubuntu/devops-journey/website:/usr/share/nginx/html:ro  
+
