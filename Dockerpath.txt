@@ -1,0 +1,262 @@
+ 1.اول شئ انا محتاج انزل باكدج بريريكويست للدوكر عن طريق كومند دا 
+sudo apt install apt-transport-https ca-certificates curl software-properties-common
+
+2.تعمل داونلود للريبو بتاعت دوكر 
+دا محتوي ملف دوكر ريبوسيتري ف ماشين 
+deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu resolute stable
+
+
+
+3.installing docker-ce
+4.status docker
+5.enable docker because to restatrt vm to back docker install on this 
+6.docker (info) information 
+7.add user to group (docker ), used to docker 
+
+ع احل مشكلة يوزر معندوش صلاحية دخول الي دوكر سوكت :
+sudo usermod -aG docker $USER
+
+وبعدين نفعل الجروب ف سيشن الحاليه بتاعتنا : 
+newgrp docker 
+
+
+
+
+
+
+-----------------------------------------------------------------
+Basic docker commands - part 1
+
+1. docker image pull <image name >
+2. docker container create < image name >
+3. docker container start < container name  > 
+4. docker container stop < container name  > 
+5. docker run < image name > 
+this options -it and -d with docker run 
+6. docker ps -a 
+7. docker exec -it < container id > < terminal name > 
+< used logs in to the specified container >
+8. docker rm < container name> 
+9. docker rmi < image name >
+10. docker run -d --name <container name > <image name >
+<Gives the container a name 
+11. docker --help 
+<show all docker commands with their explanations help 
+12. docker inspect <container id > or < image id >
+<view the container details or image details 
+13.docker logs <container id > 
+14. docker commit < container id > <new image name > 
+< make an image from a running container 
+----------------------------------------------------------------
+16. docker networking - Bridge networks 
+.A bridge is a layer 2 in osi reference model which forwards traffic between network 
+. in docker a bridge network uses a software bridge for networking within a host 
+by default when you start docker a default bridge network (bridge 0) is created automatically.
+
+--- Host network mode 
+
+.in this mode, the container shares the host's networking name-pace , ports and the it does not get its own ip address allocated. 
+.the container binds directly to the docker's host's network with no network isolation 
+expose the container outside the host
+
+----- none network 
+.using the sensitive data, no publish the internet 
+
+...docker networking - commands 
+ 
+ -docker network ls >> list all network available 
+ -docker network create < name > >> 
+ -docker network create --subnet < ip > <network name >
+ << create a new network with custom subnet range 
+ -docker network inspect <network name >
+ << view details about the network 
+ -docker run -it --network < network name > <image name > 
+ << run a new container and connect with custom network 
+ -docker network connect < network name > < container name > 
+ << connect a custom network to a running container 
+ -docker network disconnect < network name > < container name > 
+ 
+ -----------------------------------------------------------------
+ 
+
+Container Networking - container port / Mapping / ip table  ?
+
+عندنا ف كونتينر بوورت لكل اب ع كل كونتينر بيعمل ليسننج علي باي ديفولت بورت معينه ف دلوقتي عندك مشكله لو عملت الاب بتاعك علي اكتر من كونتينر وعايز تعمل بينج علي كونتينر معين من الكم كونتينر اللي عليهم نفس الاب وكلهم بيسمعهم ع نفس البورت ف الحل : انك تستخدم الهوست بووورت (بورت مابنج )  دا عباره عن بوابه لكل كونتينر . 
+
+
+- docker run -p 3000:80 nginx or docker run -P nginx 
+
+-----------------------------------------------------------------
+
+- docker history < image name > 
+using to show image layer from image name
+
+-----------------------------------------------------------------
+
+docker registry - commands 
+
+private image / public image 
+
+-docker login 
+-docker tag <local image>:tag name [username-account]/new-repository :tag name 
+
+<< make an image tag and set a new image name that must include the username of your account 
+
+-docker push [username-account ]/new-repository:tag name 
+<< push the image to docker hub 
+
+-----------------------------------------------------------------
+Setup IDE with the docker extention
+-------------------------------------------------------------
+
+docker file. 
+
+ docker build -t < image name after docker file > < docker file path >
+
+1.FROM <image>[:tag]
+2.RUN < command > ---- note image layer in the line 
+3.CMD ["executable " , "parameter 1 ", "parameter 2"]
+4.ENTRYPIONT ["command"]
+<< like cmd , it is used to specify the starting command to be executed when the container is started 
+a docker file can contain either the cmd or entry point but not both 
+5.LABEL maintainer=<name>
+<< the maintainer instruction sets the author field of the generated images. 
+6.EXPOSE <port> 
+<< the expose instruction informs docker that the container listen on the specified network ports at runtime.
+and the port number in docker file is name container port not host port.
+7.COPY <src> <dest> 
+<< the copy instructions copies new files or directories from <scr> ans adds them to the filesystem of the container at the path < dest >
+8.WORKDIR < /path > 
+<< this command is used to define the working directory of the container at any given time. 
+9.ENV <key>=<value> 
+<< allows you to set environment variable for your docker container 
+10.VOLUME [/volume path]
+<< using create a shared storage volume in the container. 
+
+
+
+
+
+
+---------------------------------------------------------------
+
+Compare between CMD , RUN 
+CMD >> runtime , runs commands in containers at lunch time 
+RUN >> Build time , add layers to images used to install apps 
+
+حاجات أساسية اما بنكتب اي دوكر فايل :
+- Build Performance.
+- Image Size.
+- Security.
+- Reliability.
+
+-----------------------------------------------------------------
+Docker Volumes 
+. volumes are stored in a part of the host filesystem which is managed by docker (/var/lib/docker/volumes/ in linux ).
+. when you create a volume ,it is stored within a directory on the docker host.
+. volumes are the best way to persist data in docker.
+. Multiple container can share/use the same volume. 
+ 
+ COMMANDS is volumes 
+
+1.docker volume create < volume name >
+2. docker volume ls
+3. docker volume rm < volume name >
+4. -v [volume name ]:[container directory] 
+<< to launch a container with a volume,add this argument to the docker run command 
+5. -v [volume name ]:[container directory]:ro 
+<< ro= read only 
+   Using the " ro " volume option in the docker run command.
+   the container will then have read-only access to the volume. 
+   the container cannot write to the volume.
+   
+-----------------------------------------------------------------
+Docker Bind Mounting 
+bind mounts may be stored anywhere on the host system. 
+The container is stored data in file system on local vm 
+
+-----------------------------------------------------------------
+
+Commands bind mounting  /path the directory from local host
+-v [host directory]:[container directory] 
+<< mount a specific directory on your host machine as a docker volume 
+
+-----------------------------------------------------------------
+
+share data between multiple docker containers 
+
+دي بمعني ايه ان ف كونتينر بيشاور علي فوليوم اللي ف فايل سيستم ع ماشين وف نفس الوقت اقدر ارن كونتينر تاني يشاور ع كونتينر الاولاني اللي بيشاور ع فوليوم ال ف فايل سيستم بتاعي ع ماشين نوع دا من دوكر فوليوم 
+used to the command 
+
+--volume-from container 1 
+
+-----------------------------------------------------------------
+
+what is docker compose ? 
+  docker compose is a tool you can use to define and share multi 
+  container applications.
+  Using docker compose, you can run a project with multiple 
+  containers using a single source, a YAML file to configure
+  your application's services (containers ) 
+  with a single command, you create and start all the services
+  from the YAML configuration file.
+  
+-----------------------------------------------------------------
+Docker compose file structure
+
+Version >> this field denotes that we are using version 3 of docker compose, and docker will provide the appropriate features.
+
+Service >> this section defines all the different containers we will create. 
+
+Build >> specifies the build configuration for creating a container image from the source (Dockerfile) 
+
+Container_name: >> sets the name for each container 
+
+Ports: >> this is used to map the container's port to the host port
+
+Volumes >> defines named volumes or bind mounts that provide persistent storage to the containers. 
+
+-----------------------------------------------------------------
+
+Docker-compose.yml
+
+
+services:
+  database:
+    image: mysql
+    container_name: essam
+    volumes:
+      -hostpath:containerPath
+      -volumeName:containerPath
+   
+   frontend:
+     build: (path docker file)
+     ports:
+       -"3000:5000"
+
+volumes:
+  volumeName: {}
+  
+  
+-----------------------------------------------------------------  
+Docker compose commands 
+
+1.docker compose build 
+2.docker compose run <service-name>
+3.docker compose up 
+<< builds the images if they are not located locally and starts the containers 
+4.docker compose -f <file name > up
+<< this file name compose.yam 
+5.docker compose up -d
+<< detached mode
+6.docker compose down 
+7.docker compose down --volume
+8.docker compose config
+<< Validate the configuration
+لو فيه أخطاء في الـ YAML، الأمر ده هيظهرها.
+-----------------------------------------------------------------
+
+
+
+
+
